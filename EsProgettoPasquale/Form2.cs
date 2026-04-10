@@ -123,7 +123,7 @@ namespace EsProgettoPasquale
             lstBiglietti.Items.Clear();
             foreach (Biglietti b in dati)
             {
-                lstBiglietti.Items.Add($"Numero: {b.Numero}, Nome: {b.Nome}, Tipo: {b.Tipo}, Data Prenotazione: {b.DataPrenotazione}");
+                lstBiglietti.Items.Add($"Numero: {b.Numero.ToString("D4")}, Nome: {b.Nome}, Tipo: {b.Tipo}, Data Prenotazione: {b.DataPrenotazione}");
             }
         }
 
@@ -174,7 +174,6 @@ namespace EsProgettoPasquale
                     dati.RemoveAt(i);
                     lstBiglietti.Items.RemoveAt(i);
                     RinumeraDati();
-                    ScriviCSV();
                     return;
                 }
             }

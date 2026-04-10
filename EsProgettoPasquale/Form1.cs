@@ -44,7 +44,7 @@ namespace EsProgettoPasquale
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            player.SoundLocation = "sgaggo.wav";
+            player.SoundLocation = "canzoncina.wav";
             player.PlayLooping();
         }
     }

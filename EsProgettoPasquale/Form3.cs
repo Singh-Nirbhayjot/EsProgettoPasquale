@@ -31,9 +31,7 @@ namespace EsProgettoPasquale
         }
     }
     public partial class Form3 : Form
-
     {
-
         List<Persona> codaMontagneRuggenti = new List<Persona>();
         List<Persona> codaTurboRuota = new List<Persona>();
         List<Persona> codaVoloDeiPirati = new List<Persona>();
@@ -55,23 +53,23 @@ namespace EsProgettoPasquale
                 foreach (string linea in linee)
                 {
                     string[] parti = linea.Split(',');
-                    if( parti.Length == 2)
+                    if (parti.Length == 2)
                     {
                         string nome = parti[0];
                         if (!Enum.TryParse(parti[1], out Giostra giostra)) continue;
-                        if(giostra == Giostra.MontagneRuggenti)
+                        Persona p = new Persona(nome, giostra);
+                        switch (giostra)
                         {
-                            codaMontagneRuggenti.Add(new Persona (nome, giostra));
+                            case Giostra.MontagneRuggenti:
+                                codaMontagneRuggenti.Add(p);
+                                break;
+                            case Giostra.TurboRuota:
+                                codaTurboRuota.Add(p);
+                                break;
+                            case Giostra.VolodeiPirati:
+                                codaVoloDeiPirati.Add(p);
+                                break;
                         }
-                        else if (giostra == Giostra.TurboRuota)
-                        {
-                            codaTurboRuota.Add(new Persona(nome, giostra));
-                        }
-                        else
-                        {
-                            codaVoloDeiPirati.Add(new Persona(nome, giostra));
-                        }
-                        lstCodaPersone.Items.Add($"Nome: {nome}, Giostra: {giostra}");
                     }
                 }
                 AggiornaLst();
