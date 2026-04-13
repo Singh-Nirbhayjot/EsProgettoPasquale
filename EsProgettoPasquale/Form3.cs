@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +9,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 
-
 namespace EsProgettoPasquale
 {
     public enum Giostra
@@ -20,7 +18,6 @@ namespace EsProgettoPasquale
         VolodeiPirati
     }
     public struct Persona
-
     {
         public string nome;
         public Giostra tipo;
@@ -75,6 +72,23 @@ namespace EsProgettoPasquale
                 AggiornaLst();
             }
         }
+        private void SalvaCSV()
+        {
+            List<string> righe = new List<string>();
+            foreach (Persona p in codaMontagneRuggenti)
+            {
+                righe.Add($"{p.nome},{p.tipo}");
+            }
+            foreach (Persona p in codaTurboRuota)
+            {
+                righe.Add($"{p.nome},{p.tipo}");
+            }
+            foreach (Persona p in codaVoloDeiPirati)
+            {
+                righe.Add($"{p.nome},{p.tipo}");
+            }
+            File.WriteAllLines(filepath, righe);
+        }
         private void btn_Aggiungi_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtNome.Text))
@@ -85,25 +99,20 @@ namespace EsProgettoPasquale
             Giostra g = (Giostra)cmbGiostre.SelectedItem;
             Persona p = new Persona(txtNome.Text, g);
             switch (g)
-
             {
                 case Giostra.MontagneRuggenti:
                     codaMontagneRuggenti.Add(p);
                     break;
-
                 case Giostra.TurboRuota:
                     codaTurboRuota.Add(p);
                     break;
-
                 case Giostra.VolodeiPirati:
                     codaVoloDeiPirati.Add(p);
                     break;
             }
-            lstCodaPersone.Items.Add($"Nome: {p.nome}, Giostra: {p.tipo}");
-            File.AppendAllText(filepath,$"{p.nome},{p.tipo}\n");
+            File.AppendAllText(filepath, $"{p.nome},{p.tipo}\n");
             txtNome.Clear();
             AggiornaLst();
-
         }
         private void AggiornaLst()
         {
@@ -119,7 +128,7 @@ namespace EsProgettoPasquale
                 lstCodaPersone.Items.Add($"Nome: {p.nome}, Giostra: {p.tipo}");
             }
             lstCodaPersone.Items.Add("Coda Volo dei Pirati");
-            foreach(Persona p in codaVoloDeiPirati)
+            foreach (Persona p in codaVoloDeiPirati)
             {
                 lstCodaPersone.Items.Add($"Nome : {p.nome}, Giostra: {p.tipo}");
             }
@@ -131,25 +140,21 @@ namespace EsProgettoPasquale
             {
                 codaMontagneRuggenti.RemoveAt(0);
             }
-            MessageBox.Show($"Avviata Montagne ruggenti con {daRimuoveremr}");
 
             int daRimuoveretr = Math.Min(nTurboRuota, codaTurboRuota.Count);
             for (int i = 0; i < daRimuoveretr; i++)
             {
                 codaTurboRuota.RemoveAt(0);
             }
-            MessageBox.Show($"Avviata Turbo ruota");
 
             int daRimuoverevp = Math.Min(nVoloDeiPirati, codaVoloDeiPirati.Count);
             for (int i = 0; i < daRimuoverevp; i++)
             {
                 codaVoloDeiPirati.RemoveAt(0);
             }
-            MessageBox.Show($"Avviata Volo dei Pirati");
 
             AggiornaLst();
+            SalvaCSV();
         }
-
     }
-
 }
